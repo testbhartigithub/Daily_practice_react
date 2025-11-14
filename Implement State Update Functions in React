@@ -1,0 +1,97 @@
+import React, { useState } from "react"; 
+import "./App.css";
+
+// Functional component to update a user's profile information
+function ProfileUpdater() {
+  // User state holding name, age, and address properties
+  const [user, setUser] = useState({ 
+    name: "Alice", 
+    age: 25, 
+    address: { city: "Delhi", country: "India" } 
+  });
+
+  // Separate state variables for managing input fields
+  const [nameInput, setNameInput] = useState("");
+  const [ageInput, setAgeInput] = useState("");
+  const [cityInput, setCityInput] = useState("");
+
+  // Update the function to update the name in the user state
+  const updateName = () => {
+
+    
+    if(nameInput){
+      setUser(prev=>({...prev,name:nameInput}));
+      setNameInput("");
+    }
+
+   
+  };
+
+  
+  const updateAge = () => {
+   
+
+    const newAge=Number(ageInput);
+    if(!isNaN(newAge)){
+      setUser(prev=>({...prev,age:newAge}));
+      setAgeInput("");
+    }
+  };
+
+  
+    
+    // Clear the input field after updating
+    if(cityInput){
+      setUser(prev=>({
+        ...prev,address:{
+          ...prev.address,city:cityInput
+        }
+      }))
+      setCityInput("");
+    }
+  };
+
+  return (
+    <div className="profile-container">
+      <h2>User Profile</h2>
+      <p><strong>Name:</strong> {user.name}</p>
+      <p><strong>Age:</strong> {user.age}</p>
+      <p><strong>Address:</strong> {user.address.city}, {user.address.country}</p>
+
+      {/* Input field and update button for updating name */}
+      <div className="input-group">
+        <input 
+          type="text" 
+          placeholder={`Current name: ${user.name}`} 
+          value={nameInput} 
+          onChange={(e) => setNameInput(e.target.value)} 
+        />
+        <button onClick={updateName}>Update Name</button>
+      </div>
+
+    
+      <div className="input-group">
+        <input 
+          type="number" 
+          placeholder={`Current age: ${user.age}`} 
+          value={ageInput} 
+          onChange={(e) => setAgeInput(e.target.value)} 
+        />
+        <button onClick={updateAge}>Update Age</button>
+      </div>
+
+      
+      <div className="input-group">
+        <input 
+          type="text" 
+          placeholder={`Current city: ${user.address.city}`} 
+          value={cityInput} 
+          onChange={(e) => setCityInput(e.target.value)} 
+        />
+        <button onClick={updateCity}>Update City</button>
+      </div>
+    </div>
+  );
+}
+
+export default ProfileUpdater;
